@@ -1,65 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Management API | Amirul</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome removed: ~75KB of render-blocking CSS + webfonts, for one arrow. -->
-  <link rel="stylesheet" href="../index.css">
+  <meta name="description" content="A backend for managing student records over REST." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Student Management API | Amirul" />
+  <meta property="og:description" content="A backend for managing student records over REST." />
+  <meta property="og:image" content="https://skycore.my/assets/profile-og.png" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/page.css?v=20261216">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a href="../index.html" class="brand">Amirul<span>.dev</span></a>
-    </div>
-  </nav>
 
-  <header class="hero">
-    <div class="container">
-      <a href="../index.html#projects" class="back-link">
-        <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
-        </svg> Back to Projects
-      </a><br>
-      <div class="badge">
-        <span class="dot"></span> 
-        API Project
-      </div>
-      <h1>Student Management API</h1>
-      <p style="font-size: 1.125rem; color: var(--muted); max-width: 600px; margin-bottom: 40px;">A specific breakdown of my experience building a backend system for managing student data.</p>
-      
-      <div class="about-grid">
-        <div class="card">
-          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">Overview</h3>
-          <p style="color: var(--muted);">A backend project for managing student data with CRUD operations, filtering, and structured responses. This involved designing efficient database schemas and enforcing proper validation rules to ensure data integrity.</p>
-          <div class="skill-pills" style="justify-content: flex-start; margin-top: 24px;">
-            <span class="pill">Laravel</span>
-            <span class="pill">MySQL</span>
-            <span class="pill">REST API</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">Links</h3>
-          <p style="color: var(--muted); margin-bottom: 24px;">Check out the code or test out the live API endpoints directly.</p>
-          <div class="project-links">
-            <a href="#" class="btn btn-primary" style="padding: 10px 20px;">Live Demo</a>
-            <a href="#" class="btn btn-secondary" style="padding: 10px 20px;">Source Code</a>
-          </div>
-        </div>
-      </div>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="core" aria-hidden="true" data-morph="5" data-alpha="0.35" data-scale="1.1"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Amirul Asyraff, home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 39 H53" stroke="currentColor"/><path d="M6 54 L20 11 L34 54" stroke="currentColor"/><path d="M30 54 L44 11 L58 54" stroke="#4d8bff"/></g></svg>Amirul Asyraff</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="mailto:amirulasyraff0304@gmail.com" class="nav-cta">Email me</a>
+      </nav>
     </div>
   </header>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Amirul. Built with Passion & Code.</p>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-hero-inner">
+        <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <p class="case-kind">API</p>
+        <h1 class="case-title">Student Management API</h1>
+        <p class="case-lede">A backend for managing student records over REST.</p>
+        <dl class="facts"><div><dt>Type</dt><dd>API</dd></div><div><dt>Stack</dt><dd>Laravel, MySQL, REST API</dd></div></dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="shot reveal">
+            <div class="shot-frame"><img src="../assets/project-api.webp" alt="Student management interface mock-up" width="640" height="640" decoding="async" style="aspect-ratio:16/9;object-fit:cover"></div>
+          </figure>
+      <div class="case-body">
+        <section class="block reveal">
+          <h2>Overview</h2>
+          <div class="block-body"><p>A backend project for managing student data with CRUD operations, filtering and structured responses. The focus was designing a clean database schema and enforcing validation rules so the data stays consistent.</p></div>
+        </section>
+        <section class="block reveal">
+          <h2>Built with</h2>
+          <div class="block-body"><ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST API</li></ul></div>
+        </section>
+      </div>
+      <a class="case-next" href="payment-gateway-flow.html"><span>Next</span><strong>Payment Gateway Flow</strong></a>
     </div>
+
+    <section class="page-cta">
+      <div class="wrap">
+        <h2 class="reveal">Want something like this built?</h2>
+        <a class="btn btn-primary btn-lg reveal" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Amirul</p><a href="../index.html">Home</a></div>
   </footer>
+
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/core.js?v=20261216" defer></script>
+  <script src="../assets/js/page.js?v=20261216" defer></script>
 </body>
+
 </html>

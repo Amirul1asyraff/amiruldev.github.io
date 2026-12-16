@@ -1,64 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sports Booking Management | Amirul</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome removed: ~75KB of render-blocking CSS + webfonts, for one arrow. -->
-  <link rel="stylesheet" href="../index.css">
+  <title>SportBooking: sports facility booking | Amirul</title>
+  <meta name="description" content="Case study: a Laravel 12 app where players book court slots, pay by bank transfer and upload a receipt, and the venue verifies payments from one queue." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="SportBooking: sports facility booking | Amirul" />
+  <meta property="og:description" content="Case study: a Laravel 12 app where players book court slots, pay by bank transfer and upload a receipt, and the venue verifies payments from one queue." />
+  <meta property="og:image" content="https://skycore.my/assets/profile-og.png" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/page.css?v=20261216">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a href="../index.html" class="brand">Amirul<span>.dev</span></a>
-    </div>
-  </nav>
 
-  <header class="hero">
-    <div class="container">
-      <a href="../index.html#projects" class="back-link">
-        <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
-        </svg> Back to Projects
-      </a><br>
-      <div class="badge">
-        <span class="dot"></span> 
-        Upcoming Project
-      </div>
-      <h1>Sports Booking Management</h1>
-      <p style="font-size: 1.125rem; color: var(--muted); max-width: 600px; margin-bottom: 40px;">An upcoming system designed to streamline booking operations for local sports facilities.</p>
-      
-      <div class="about-grid">
-        <div class="card">
-          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">Overview</h3>
-          <p style="color: var(--muted);">Currently in the planning phase, this application will allow users to securely book courts or fields, while giving admins a dashboard to manage reservations, track payments, and optimize facility usage.</p>
-          <div class="skill-pills" style="justify-content: flex-start; margin-top: 24px;">
-            <span class="pill">Laravel</span>
-            <span class="pill">Vue.js</span>
-            <span class="pill">MySQL</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">Status</h3>
-          <p style="color: var(--muted); margin-bottom: 24px;">This project is currently under active development. Links will be provided once an MVP is deployed.</p>
-          <div class="project-links">
-            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; opacity: 0.5; pointer-events: none;">Coming Soon</a>
-          </div>
-        </div>
-      </div>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="core" aria-hidden="true" data-morph="2" data-ox="0.55" data-oy="0.1" data-scale="0.55" data-alpha="0.4"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Amirul Asyraff, home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 39 H53" stroke="currentColor"/><path d="M6 54 L20 11 L34 54" stroke="currentColor"/><path d="M30 54 L44 11 L58 54" stroke="#4d8bff"/></g></svg>Amirul Asyraff</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="mailto:amirulasyraff0304@gmail.com" class="nav-cta">Email me</a>
+      </nav>
     </div>
   </header>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Amirul. Built with Passion & Code.</p>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-hero-inner">
+        <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <p class="case-kind">Personal project · Laravel 12</p>
+        <h1 class="case-title">SportBooking</h1>
+        <p class="case-lede">A booking app for a sports venue. Players see which courts are free, book a slot and pay by bank transfer. The venue checks receipts from one queue, and unpaid holds are released on their own after 30 minutes.</p>
+        <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Stack</dt><dd>Laravel 12, MySQL, Bootstrap 5</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Status</dt><dd>Working app, not deployed</dd></div></dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="case-links reveal"><a class="btn btn-primary" href="https://github.com/Amirul1asyraff/sport-booking" target="_blank" rel="noreferrer"><span>Source on GitHub ↗</span></a></div>
+      <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-landing.webp" srcset="../assets/work/sport-landing-800.webp 800w, ../assets/work/sport-landing.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="SportBooking landing page with live counts of activities, slots and players" width="1600" height="1000" decoding="async"></div>
+            <figcaption>The public landing page, with live counts from the database. All data here is seeded demo data.</figcaption>
+          </figure>
+      <div class="case-body">
+        <section class="block reveal">
+          <h2>The problem</h2>
+          <div class="block-body"><p>Booking a court usually means messaging the venue, waiting for a reply and hoping the slot is still free. The venue then tracks who has paid by hand.</p><p>I wanted one place where players see what is free right now, a slot is held the moment they book it, and the venue has a single list of payments to check.</p></div>
+        </section>
+        <section class="block reveal">
+          <h2>How a booking works</h2>
+          <div class="block-body"><ul class="ticks"><li>Pick a slot<span>Each activity shows its slots by day, with how many places are left. Few places left turns the count red.</span></li><li>Pay and upload the receipt<span>The booking is held as pending with a reference like BK-03FH4B, and the price is frozen at booking time.</span></li><li>The venue verifies<span>An admin checks the receipt and verifies or rejects it. The player is notified either way and can upload again after a rejection.</span></li><li>Unpaid holds expire<span>A booking with no receipt after 30 minutes expires and its place goes back on sale.</span></li></ul></div>
+        </section>
+        <div class="gallery gallery--2"><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-detail.webp" srcset="../assets/work/sport-detail-800.webp 800w, ../assets/work/sport-detail.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Badminton activity page with price, duration and time slots showing places left" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>An activity: price, session length and today&#x27;s slots with places left.</figcaption>
+          </figure><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-slot.webp" srcset="../assets/work/sport-slot-800.webp 800w, ../assets/work/sport-slot.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Booking step one, choosing a Tennis time slot" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>Step one of three: choose a time.</figcaption>
+          </figure></div>
+        <div class="gallery gallery--2"><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-payment.webp" srcset="../assets/work/sport-payment-800.webp 800w, ../assets/work/sport-payment.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Booking step two with amount due, booking reference and bank transfer details" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>Step two: amount due, the booking reference and where to transfer.</figcaption>
+          </figure><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-bookings.webp" srcset="../assets/work/sport-bookings-800.webp 800w, ../assets/work/sport-bookings.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="My Bookings page with status tabs and a pending and a confirmed booking" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>My Bookings: status tabs, and the 30-minute rule explained to the player.</figcaption>
+          </figure></div>
+        <section class="block reveal">
+          <h2>The venue&#x27;s side</h2>
+          <div class="block-body"><p>Admins get a dashboard with today&#x27;s bookings, pending payments and verified revenue, plus screens to manage activities, slots, bookings and users. New bookings, uploaded receipts and cancellations arrive as in-app notifications.</p></div>
+        </section>
+        <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-admin.webp" srcset="../assets/work/sport-admin-800.webp 800w, ../assets/work/sport-admin.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Admin dashboard with users, bookings, revenue, pending payments and recent bookings" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>The admin dashboard.</figcaption>
+          </figure>
+        <div class="gallery gallery--2"><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-admin-payments.webp" srcset="../assets/work/sport-admin-payments-800.webp 800w, ../assets/work/sport-admin-payments.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Admin payments queue with verify and reject buttons on a pending receipt" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>The payments queue: verify or reject each receipt.</figcaption>
+          </figure><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/sport-admin-slots.webp" srcset="../assets/work/sport-admin-slots-800.webp 800w, ../assets/work/sport-admin-slots.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Admin slot list showing capacity and remaining places per slot" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>Slots: capacity and remaining places, filtered by activity and date.</figcaption>
+          </figure></div>
+        <section class="block reveal">
+          <h2>Technical decisions</h2>
+          <div class="block-body"><ul class="ticks"><li>Places, not a taken flag<span>Each slot has a capacity and a remaining count, so a pool can take 20 people and a court 2 to 6. Booking takes a place; cancelling, expiry or an admin cancel gives it back.</span></li><li>No double bookings from one player<span>A booking is refused if the slot is full or the same player already holds it. Honest caveat: the check and the update are not locked together yet, so two requests at the same instant could take the last place twice.</span></li><li>Expiry that is fair to the player<span>A scheduled command runs every minute and expires pending bookings older than 30 minutes, each in a database transaction. A booking with a receipt waiting for review is left alone, so a slow admin never costs the player their slot. A feature test covers both cases.</span></li><li>Payment as a workflow<span>Payments carry a method (upload or gateway) and a status (pending, verified, rejected). Only receipt upload is live, but the table is ready for a payment gateway.</span></li><li>Roles and ownership<span>Customer, admin and staff roles with Spatie Permission. Players can only open their own bookings; anything else returns 403.</span></li><li>History is protected<span>A user, activity or slot that has bookings cannot be deleted, so the booking history stays whole.</span></li></ul></div>
+        </section>
+        <section class="block reveal">
+          <h2>On a phone</h2>
+          <div class="block-body"><p>The customer screens were redesigned to work on a phone first.</p></div>
+        </section>
+        <div class="phones reveal"><figure class="phone">
+            <div class="phone-frame"><img src="../assets/work/sport-m-dashboard.webp" alt="Customer dashboard on a phone" width="600" height="1298" decoding="async" loading="lazy"></div>
+            <figcaption>Dashboard</figcaption>
+          </figure><figure class="phone">
+            <div class="phone-frame"><img src="../assets/work/sport-m-bookings.webp" alt="My Bookings on a phone" width="600" height="1298" decoding="async" loading="lazy"></div>
+            <figcaption>My Bookings</figcaption>
+          </figure></div>
+        <section class="block reveal">
+          <h2>What&#x27;s next</h2>
+          <div class="block-body"><ul class="ticks"><li>Lock the slot row while booking, so the last place can never be sold twice.</li><li>Connect a payment gateway (FPX) next to receipt upload.</li><li>Give the staff role its own screens: today&#x27;s check-ins and receipt checks.</li><li>QR codes for check-in at the venue, and marking bookings completed after the session.</li><li>More tests for booking, cancelling and payment checks, then deploy it.</li></ul></div>
+        </section>
+      </div>
+      <a class="case-next" href="library-system.html"><span>Next</span><strong>Library System</strong></a>
     </div>
+
+    <section class="page-cta">
+      <div class="wrap">
+        <h2 class="reveal">Want something like this built?</h2>
+        <a class="btn btn-primary btn-lg reveal" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Amirul</p><a href="../index.html">Home</a></div>
   </footer>
+
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/core.js?v=20261216" defer></script>
+  <script src="../assets/js/page.js?v=20261216" defer></script>
 </body>
+
 </html>

@@ -4,588 +4,351 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amirul | Developer Portfolio</title>
+  <title>Amirul | Software Developer</title>
 
-  <!-- SEO Meta Tags -->
   <meta name="description"
-    content="Personal portfolio website for Amirul - Junior Software Developer focused on clean code and digital experiences." />
-  <meta name="keywords"
-    content="Amirul, Software Developer, Junior Developer, Portfolio, Web Development, PHP, Laravel, JavaScript" />
+    content="Amirul, junior software developer. Laravel apps, REST APIs and self-hosted infrastructure, built from clear requirements. CPRE-FL certified." />
   <meta name="author" content="Amirul" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://skycore.my/" />
 
-  <!-- Open Graph / social link previews -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://skycore.my/" />
-  <meta property="og:title" content="Amirul | Developer Portfolio" />
+  <meta property="og:title" content="Amirul | Software Developer" />
   <meta property="og:description"
-    content="Junior Software Developer. CPRE-FL certified in requirements engineering. Building web applications, APIs, and practical systems." />
-  <!-- og:image stays PNG: social crawlers are unreliable with WebP. -->
+    content="Junior software developer. I turn requirements into running software: Laravel apps, REST APIs and self-hosted infrastructure." />
   <meta property="og:image" content="https://skycore.my/assets/profile-og.png" />
   <meta property="og:image:width" content="600" />
   <meta property="og:image:height" content="600" />
   <meta property="og:image:alt" content="Portrait of Amirul, software developer" />
   <meta property="og:site_name" content="Amirul" />
-
-  <!-- summary (not summary_large_image): profile-og.png is square, and a
-       1.91:1 card would centre-crop it. Swap to summary_large_image once a
-       purpose-built 1200x630 card exists (needs design work, not just a
-       resize — parked with S2-S5). -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Amirul | Developer Portfolio" />
+  <meta name="twitter:title" content="Amirul | Software Developer" />
   <meta name="twitter:description"
-    content="Junior Software Developer. CPRE-FL certified in requirements engineering. Building web applications, APIs, and practical systems." />
+    content="Junior software developer. I turn requirements into running software: Laravel apps, REST APIs and self-hosted infrastructure." />
   <meta name="twitter:image" content="https://skycore.my/assets/profile-og.png" />
 
-  <!-- 64px, not the 800x800 headshot: the old favicon downloaded 398KB to
-       draw a 16px icon. -->
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-  <link rel="apple-touch-icon" href="assets/profile-240.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <!-- Self-hosted Geist (OFL), no Google Fonts request. -->
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261216">
+  <link rel="stylesheet" href="assets/css/page.css?v=20261216">
 
-  <!-- Font Awesome removed: ~75KB of render-blocking CSS plus webfonts for
-       11 glyphs. Icons are now inline SVG. -->
-
-  <!-- Custom Styles -->
-  <link rel="stylesheet" href="index.css">
+  <!-- Marks the page as JS-enhanced before first paint, so reveal states never flash. -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
-  <nav class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="#home" class="brand">Amirul<span>.dev</span></a>
+  <a class="skip" href="#main">Skip to content</a>
 
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu"
-        aria-expanded="false" aria-controls="nav-links">
-        <svg class="nav-toggle-icon nav-toggle-open" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-          <line x1="3" y1="7" x2="21" y2="7" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="17" x2="21" y2="17" />
-        </svg>
-        <svg class="nav-toggle-icon nav-toggle-close" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
-          <line x1="5" y1="5" x2="19" y2="19" />
-          <line x1="19" y1="5" x2="5" y2="19" />
-        </svg>
+  <!-- The particle core: one fixed WebGL canvas behind every section. -->
+  <canvas id="core" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#home" class="brand" aria-label="Amirul Asyraff, back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 39 H53" stroke="currentColor"/><path d="M6 54 L20 11 L34 54" stroke="currentColor"/><path d="M30 54 L44 11 L58 54" stroke="#4d8bff"/></g></svg>
+        Amirul Asyraff
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false"
+        aria-controls="nav-links">
+        <span></span><span></span>
       </button>
 
-      <div class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
         <a href="#about">About</a>
+        <a href="#work">Work</a>
         <a href="#projects">Projects</a>
         <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge">
-          <span class="dot"></span>
-          Open to junior developer opportunities
-        </div>
-        <h1>Building <span class="gradient">clean digital experiences</span> with code and curiosity.</h1>
-        <p>
-          I'm Amirul, a junior software developer focused on web applications, APIs, and practical systems that solve
-          real problems.
-          I turn ideas into usable products with clean code and thoughtful design.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#projects">View Projects</a>
-          <a class="btn btn-secondary" href="https://github.com/Amirul1asyraff" target="_blank" rel="noreferrer">GitHub
-            Profile</a>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <strong>3+</strong>
-            <span>Projects Shipped</span>
-          </div>
-          <div class="stat">
-            <strong>API</strong>
-            <span>Focused Dev</span>
-          </div>
-          <div class="stat">
-            <strong>Growth</strong>
-            <span>Always Learning</span>
-          </div>
-        </div>
-      </div>
-
-      <aside class="panel">
-        <div class="profile-card">
-          <div class="avatar-container">
-            <picture>
-              <source srcset="assets/profile-240.webp" type="image/webp">
-              <img src="assets/profile-240.png" alt="Amirul's Headshot" width="240" height="240"
-                fetchpriority="high">
-            </picture>
-          </div>
-          <div class="profile-meta">
-            <h3>Amirul</h3>
-            <p>Junior Software Developer</p>
-          </div>
-          <div class="skill-pills">
-            <span class="pill">PHP</span>
-            <span class="pill">Laravel</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">MySQL</span>
-            <span class="pill">REST API</span>
-            <span class="pill">Docker</span>
-            <span class="pill">GitHub</span>
-          </div>
-          <div class="main-socials">
-            <a href="https://github.com/Amirul1asyraff" target="_blank" rel="noreferrer" aria-label="Amirul on GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path
-                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/amirulasyraff15/" target="_blank" rel="noreferrer"
-              aria-label="Amirul on LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
-              </svg>
-            </a>
-          </div>
-          <p class="profile-blurb">
-            Passionate about building scalable systems and improving user experience through hands-on practice.
-          </p>
-        </div>
-      </aside>
+        <a href="#contact" class="nav-cta">Email me</a>
+      </nav>
     </div>
   </header>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-head">
-        <h2>Profile</h2>
-        <p>A quick look at who I am, what I work on, and the value I aim to bring to every project.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="card">
-          <p style="color: var(--muted); font-size: 1.1rem; line-height: 1.8;">
-            I enjoy working on applications that blend backend logic, clean user flows, and practical problem-solving.
-            My interest is in building reliable systems, improving user experience, and learning modern development
-            practices through hands-on work.
-            <br><br>
-            I am especially interested in software development environments where I can contribute, learn from
-            experienced engineers, and keep improving my technical and collaboration skills.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="list">
-            <div class="list-item">
-              <div class="list-icon">01</div>
-              <div>
-                <h4>Development Focus</h4>
-                <p>Web applications, API integration, and functional user experiences.</p>
-              </div>
-            </div>
-            <div class="list-item">
-              <div class="list-icon">02</div>
-              <div>
-                <h4>Working Style</h4>
-                <p>Curious, detail-oriented, and comfortable learning by building.</p>
-              </div>
-            </div>
-            <div class="list-item">
-              <div class="list-icon">03</div>
-              <div>
-                <h4>Goal</h4>
-                <p>To grow into a strong engineer who delivers real value through code.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Systems Engineering & Requirements Pipeline -->
-        <div class="card engineering-card">
-          <div class="engineering-header">
-            <div class="cert-badge">
-              <svg class="cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M5 22h14" />
-                <path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V18h16v-2.5c0-.66-.26-1.3-.73-1.77Z" />
-                <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13" />
-              </svg>
-              <div>
-                <h4>CPRE-FL Certified</h4>
-                <span>IREB Certified Professional for Requirements Engineering</span>
-              </div>
-            </div>
-          </div>
-          
-          <p style="color: var(--muted); margin-bottom: 24px; font-size: 0.95rem;">
-            Specialized in translating high-level business goals into precise, traceable technical documentation. I bridge system specifications and implementation quality through structured engineering pipelines.
-          </p>
-
-          <div class="pipeline-grid">
-            <div class="pipeline-node">
-              <div class="node-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M8 13h8" /><path d="M8 17h8" /><path d="M8 9h2" />
-                </svg>
-              </div>
-              <h5>SRS Docs</h5>
-              <p>Software Requirements Specifications</p>
-            </div>
-            <div class="pipeline-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </div>
-            <div class="pipeline-node">
-              <div class="node-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <rect x="9" y="2" width="6" height="6" rx="1" />
-                  <rect x="2" y="16" width="6" height="6" rx="1" />
-                  <rect x="16" y="16" width="6" height="6" rx="1" />
-                  <path d="M12 8v4" /><path d="M5 16v-2h14v2" />
-                </svg>
-              </div>
-              <h5>SDD Specs</h5>
-              <p>Software Design & System Architectures</p>
-            </div>
-            <div class="pipeline-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </div>
-            <div class="pipeline-node">
-              <div class="node-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <rect x="3" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="14" width="7" height="7" rx="1" />
-                  <rect x="3" y="14" width="7" height="7" rx="1" />
-                  <path d="M10 6.5h4" /><path d="M17.5 10v4" />
-                </svg>
-              </div>
-              <h5>RTM Maps</h5>
-              <p>Requirements Traceability Matrix</p>
-            </div>
-            <div class="pipeline-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </div>
-            <div class="pipeline-node node-highlight">
-              <div class="node-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" />
-                </svg>
-              </div>
-              <h5>Robust API</h5>
-              <p>Functional & Validated Software</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <div class="section-head">
-        <h2>Project Showcase</h2>
-        <p>Selected work that reflects my interest in software systems, APIs, and practical problem-solving.</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="card project-card">
-          <div class="project-img">
-            <picture>
-              <source srcset="assets/project-api.webp" type="image/webp">
-              <img src="assets/project-api-640.png" alt="Student Management API Mockup" width="640" height="400"
-                loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="project-content">
-            <div class="project-top">
-              <span class="project-tag">API Project</span>
-              <span style="color: var(--muted); font-size: 0.9rem;">01</span>
-            </div>
-            <h3>Student Management API</h3>
-            <p>
-              A backend project for managing student data with CRUD operations, filtering, and structured responses.
-            </p>
-            <div class="skill-pills" style="justify-content: flex-start; margin-bottom: 24px;">
-              <span class="pill">Laravel</span>
-              <span class="pill">MySQL</span>
-              <span class="pill">REST API</span>
-            </div>
-            <div class="project-links">
-              <a href="projects/student-management-api.html" class="mini-link">View Details</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-img">
-            <picture>
-              <source srcset="assets/project-payment.webp" type="image/webp">
-              <img src="assets/project-payment-640.png" alt="Payment Gateway Mockup" width="640" height="400"
-                loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="project-content">
-            <div class="project-top">
-              <span class="project-tag">Web System</span>
-              <span style="color: var(--muted); font-size: 0.9rem;">02</span>
-            </div>
-            <h3>Payment Gateway Flow</h3>
-            <p>
-              Focused on payment success flow, authentication handling, and redirect behavior.
-            </p>
-            <div class="skill-pills" style="justify-content: flex-start; margin-bottom: 24px;">
-              <span class="pill">PHP</span>
-              <span class="pill">FPX</span>
-              <span class="pill">Auth</span>
-            </div>
-            <div class="project-links">
-              <a href="projects/payment-gateway-flow.html" class="mini-link">View Details</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-img">
-            <picture>
-              <source srcset="assets/project-homelab.webp" type="image/webp">
-              <img src="assets/project-homelab-640.png" alt="Home Lab Illustration" width="640" height="400"
-                loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div class="project-content">
-            <div class="project-top">
-              <span class="project-tag">Infrastructure</span>
-              <span style="color: var(--muted); font-size: 0.9rem;">03</span>
-            </div>
-            <h3>Home Lab & Deployment</h3>
-            <p>
-              Personal setup for self-hosting with containers, reverse proxies, and secure access.
-            </p>
-            <div class="skill-pills" style="justify-content: flex-start; margin-bottom: 24px;">
-              <span class="pill">Docker</span>
-              <span class="pill">Nginx</span>
-              <span class="pill">Cloudflare</span>
-            </div>
-            <div class="project-links">
-              <a href="projects/home-lab-deployment.html" class="mini-link">View Details</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card upcoming-card">
-          <div class="project-img"
-            style="background: var(--bg-soft); display: flex; align-items: center; justify-content: center;">
-            <svg class="upcoming-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M8 2v4" /><path d="M16 2v4" />
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M3 10h18" /><path d="m9 16 2 2 4-4" />
-            </svg>
-          </div>
-          <div class="project-content">
-            <div class="project-top">
-              <span class="project-tag" style="color: var(--accent);">Upcoming Project</span>
-              <span style="color: var(--muted); font-size: 0.9rem;">04</span>
-            </div>
-            <h3>Sports Booking Management</h3>
-            <p>
-              An upcoming system to streamline booking operations for local sports facilities.
-            </p>
-            <div class="skill-pills" style="justify-content: flex-start; margin-bottom: 24px;">
-              <span class="pill">Laravel</span>
-              <span class="pill">Vue.js</span>
-              <span class="pill">MySQL</span>
-            </div>
-            <div class="project-links">
-              <a href="projects/sports-booking-management.html" class="mini-link">Preview Details</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project-card upcoming-card">
-          <div class="project-img"
-            style="background: var(--bg-soft); display: flex; align-items: center; justify-content: center;">
-            <svg class="upcoming-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M12 7v14" />
-              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-            </svg>
-          </div>
-          <div class="project-content">
-            <div class="project-top">
-              <span class="project-tag" style="color: var(--accent);">Upcoming Project</span>
-              <span style="color: var(--muted); font-size: 0.9rem;">05</span>
-            </div>
-            <h3>Library System</h3>
-            <p>
-              An upcoming modernized digital solution for managing a robust library inventory.
-            </p>
-            <div class="skill-pills" style="justify-content: flex-start; margin-bottom: 24px;">
-              <span class="pill">PHP</span>
-              <span class="pill">Tailwind</span>
-              <span class="pill">PostgreSQL</span>
-            </div>
-            <div class="project-links">
-              <a href="projects/library-system.html" class="mini-link">Preview Details</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="journey">
-    <div class="container">
-      <div class="section-head">
-        <h2>My Journey</h2>
-        <p>A simple timeline of how I’m growing as a developer through learning and technical challenges.</p>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">The Foundation</div>
-          <div>
-            <h3>Built a foundation in software and web development</h3>
-            <p>Started by learning programming fundamentals, databases, and how web systems work from frontend to
-              backend.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Practical Work</div>
-          <div>
-            <h3>Moved from theory into real-world projects</h3>
-            <p>Began building practical systems like APIs and dashboards to understand debugging, structure, and
-              maintainability.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Current Path</div>
-          <div>
-            <h3>Sharpening my developer identity</h3>
-            <p>Growing my GitHub portfolio and focusing on junior software developer opportunities in real product
-              teams.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <h2>Let’s build something meaningful.</h2>
-        <p>
-          I’m open to junior developer roles, freelance collaborations, and opportunities to learn and grow.
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <p class="hero-status"><span class="live-dot" aria-hidden="true"></span>Open to junior developer roles</p>
+        <h1 class="hero-title" data-split>
+          I turn requirements into <em>running software.</em>
+        </h1>
+        <p class="hero-sub">
+          Junior developer building Laravel apps, REST APIs and self-hosted infrastructure.
+          Certified in requirements engineering (CPRE-FL).
         </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:amirulasyraff0304@gmail.com">Email Me</a>
-          <a class="btn btn-secondary" href="https://github.com/Amirul1asyraff" target="_blank" rel="noreferrer">View
-            GitHub</a>
+        <div class="hero-ctas">
+          <a class="btn btn-primary magnetic" href="#projects"><span>See projects</span></a>
+          <a class="btn btn-ghost magnetic" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Amirul. Built with Passion & Code.</p>
+    <!-- STACK MARQUEE (the one marquee on the page) -->
+    <div class="marquee" aria-label="Tools I work with">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>PHP</li><li>Laravel</li><li>JavaScript</li><li>MySQL</li><li>REST APIs</li>
+          <li>Docker</li><li>Nginx</li><li>Cloudflare</li><li>Git</li><li>Linux</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li>PHP</li><li>Laravel</li><li>JavaScript</li><li>MySQL</li><li>REST APIs</li>
+          <li>Docker</li><li>Nginx</li><li>Cloudflare</li><li>Git</li><li>Linux</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <figure class="about-photo">
+          <picture>
+            <source srcset="assets/profile-240.webp" type="image/webp">
+            <img src="assets/profile-240.png" alt="Amirul" width="240" height="240" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="about-copy">
+          <h2 class="reveal-lines">I like software that starts with the right question.</h2>
+          <p class="reveal">
+            Most bugs I have fixed started as a misunderstood requirement, not a typo. So before I write code
+            I write down what the system must do, then build it, then check it against that list.
+          </p>
+          <p class="reveal">
+            I work mostly in PHP and Laravel, with MySQL behind it and Docker around it. I am looking for a team
+            where I can ship real features and learn from engineers who have done it longer than me.
+          </p>
+          <div class="cert reveal">
+            <div class="cert-info">
+              <p class="cert-name">CPRE-FL <span>Foundation Level</span></p>
+              <p class="cert-body">IREB Certified Professional for Requirements Engineering</p>
+              <p class="cert-id">MY-CPRE-FL-2024-00011</p>
+            </div>
+            <a class="cert-link" href="https://mstb.org/certified_member/amirul-asyraff-bin-anuar-nizan-my-cpre-fl-2024-00011/"
+              target="_blank" rel="noreferrer">Verify<span aria-hidden="true"> ↗</span><span class="sr-only"> certificate on the MSTB register (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT WORK -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="work-head">
+          <h2 id="work-title" class="reveal-lines">Client work</h2>
+          <p class="reveal">Systems I build and maintain at my job. Client names and data are left out.</p>
+        </div>
+        <div class="work-list">
+          <article class="work-item">
+            <figure class="shot reveal">
+              <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <img src="assets/work/hrmis-dashboard-800.webp" srcset="assets/work/hrmis-dashboard-800.webp 800w, assets/work/hrmis-dashboard.webp 1600w" sizes="(min-width: 900px) 700px, 100vw" alt="Performance dashboard of an HR system, client branding blurred" width="1600" height="1000" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="work-text reveal">
+              <p class="project-kind">Lead developer</p>
+              <h3>HR system</h3>
+              <p>A Laravel rebuild of a client's HR system: staff records, yearly appraisal and training in one place. In production since December 2026.</p>
+              <a class="btn btn-ghost" href="work/hr-system.html"><span>Read case study</span></a>
+            </div>
+          </article>
+          <article class="work-item">
+            <figure class="shot reveal">
+              <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <img src="assets/work/labels-print-800.webp" srcset="assets/work/labels-print-800.webp 800w, assets/work/labels-print.webp 1600w" sizes="(min-width: 900px) 700px, 100vw" alt="Label printing screen with copies and multi-select, brand blurred" width="1600" height="1000" loading="lazy" decoding="async"></div>
+            </figure>
+            <div class="work-text reveal">
+              <p class="project-kind">Retail · Later-phase developer</p>
+              <h3>Arabic label printing for a sports retailer</h3>
+              <p>Warehouse teams in two countries print Arabic import labels from one shared catalogue. I took it through client feedback and into production.</p>
+              <a class="btn btn-ghost" href="work/label-printing.html"><span>Read case study</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS: pinned, the core changes shape per step -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="process-pin">
+        <div class="wrap process-inner">
+          <h2 id="process-title" class="process-title">How a feature gets built</h2>
+          <ol class="steps">
+            <li class="step is-active">
+              <span class="step-code">SRS</span>
+              <div>
+                <h3>Write down what it must do</h3>
+                <p>A requirements spec in the client's own words, so everyone agrees on the target before any code exists.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-code">SDD</span>
+              <div>
+                <h3>Design how it fits together</h3>
+                <p>Tables, modules and how data moves between them, drawn before it is typed.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-code">RTM</span>
+              <div>
+                <h3>Trace every requirement</h3>
+                <p>A traceability matrix links each requirement to the code and the test that proves it.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-code">API</span>
+              <div>
+                <h3>Ship it, and check it</h3>
+                <p>Working endpoints and screens, validated against the list from step one.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="step-progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: horizontal pan on desktop, stacked on phones -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="projects-pin">
+        <div class="wrap projects-head">
+          <h2 id="projects-title" class="reveal-lines">Selected work</h2>
+          <p class="reveal">Five systems, from a payment flow to my own home lab.</p>
+        </div>
+        <div class="projects-track">
+          <article class="project">
+            <a class="project-media" href="projects/student-management-api.html" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source srcset="assets/project-api.webp" type="image/webp">
+                <img src="assets/project-api-640.png" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="project-body">
+              <p class="project-kind">API</p>
+              <h3><a href="projects/student-management-api.html">Student Management API</a></h3>
+              <p>Student records over REST: CRUD, filtering and consistent, structured responses.</p>
+              <ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST</li></ul>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project-media" href="projects/payment-gateway-flow.html" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source srcset="assets/project-payment.webp" type="image/webp">
+                <img src="assets/project-payment-640.png" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="project-body">
+              <p class="project-kind">Web system</p>
+              <h3><a href="projects/payment-gateway-flow.html">Payment Gateway Flow</a></h3>
+              <p>FPX payment success flow, authentication handling and safe redirects back to the shop.</p>
+              <ul class="tags"><li>PHP</li><li>FPX</li><li>Auth</li></ul>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project-media" href="projects/home-lab-deployment.html" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source srcset="assets/project-homelab.webp" type="image/webp">
+                <img src="assets/project-homelab-640.png" alt="" width="640" height="400" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="project-body">
+              <p class="project-kind">Infrastructure</p>
+              <h3><a href="projects/home-lab-deployment.html">Home Lab and Deployment</a></h3>
+              <p>Self-hosted services in containers, behind a reverse proxy and secure remote access.</p>
+              <ul class="tags"><li>Docker</li><li>Nginx</li><li>Cloudflare</li></ul>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project-media" href="projects/sports-booking-management.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/work/sport-landing-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
+            </a>
+            <div class="project-body">
+              <p class="project-kind">Case study · Laravel 12</p>
+              <h3><a href="projects/sports-booking-management.html">Sports Facility Booking</a></h3>
+              <p>Live court availability, bookings held while you pay, receipt checks for the venue and unpaid holds released after 30 minutes.</p>
+              <ul class="tags"><li>Laravel</li><li>Payments</li><li>Scheduling</li></ul>
+            </div>
+          </article>
+
+          <article class="project project--text">
+            <div class="project-media project-media--glyph" aria-hidden="true"><span>LS</span></div>
+            <div class="project-body">
+              <p class="project-kind">In progress</p>
+              <h3><a href="projects/library-system.html">Library System</a></h3>
+              <p>A modern system for managing a library's inventory, loans and members.</p>
+              <ul class="tags"><li>PHP</li><li>Tailwind</li><li>PostgreSQL</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY: the line draws itself as you scroll -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="wrap journey-grid">
+        <h2 id="journey-title" class="journey-title reveal-lines">Where I am so far</h2>
+        <ol class="timeline">
+          <span class="timeline-line" aria-hidden="true"><span></span></span>
+          <li class="reveal">
+            <h3>Learned the foundations</h3>
+            <p>Programming fundamentals, databases and how a web request travels from the browser to the server and back.</p>
+          </li>
+          <li class="reveal">
+            <h3>Moved into real projects</h3>
+            <p>APIs, dashboards and payment flows, where debugging, structure and maintainability started to matter.</p>
+          </li>
+          <li class="reveal">
+            <h3>Certified in requirements engineering</h3>
+            <p>Passed IREB CPRE-FL, and started writing specs and traceability before writing code.</p>
+          </li>
+          <li class="reveal is-now">
+            <h3>Now</h3>
+            <p>Growing my GitHub portfolio and looking for junior developer roles in real product teams.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <h2 id="contact-title" class="contact-title" data-split>Let's build something useful.</h2>
+        <p class="contact-sub reveal">Open to junior developer roles and freelance work.</p>
+        <div class="contact-actions reveal">
+          <a class="btn btn-primary btn-lg magnetic" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
+          <button type="button" class="copy" id="copy-email" data-email="amirulasyraff0304@gmail.com">
+            <span class="copy-label">Copy address</span>
+          </button>
+        </div>
+        <ul class="socials reveal">
+          <li><a href="https://github.com/Amirul1asyraff" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/amirulasyraff15/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Amirul</p>
+      <a href="#home">Back to top</a>
     </div>
   </footer>
 
-  <script>
-    // Smooth scrolling is handled by CSS (html { scroll-behavior: smooth }).
-    // No JS anchor handler here on purpose: preventDefault() stopped the URL hash
-    // from updating, which broke deep links, sharing and the back button.
+  <p class="sr-only" role="status" aria-live="polite" id="live"></p>
 
-    /* ---- Mobile navigation ---- */
-    (function () {
-      const nav = document.getElementById('nav');
-      const toggle = document.getElementById('nav-toggle');
-      const links = document.getElementById('nav-links');
-      if (!nav || !toggle || !links) return;
-
-      const setOpen = (open) => {
-        nav.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      };
-
-      toggle.addEventListener('click', () => {
-        setOpen(!nav.classList.contains('is-open'));
-      });
-
-      // Picking a destination closes the menu.
-      links.addEventListener('click', (e) => {
-        if (e.target.closest('a')) setOpen(false);
-      });
-
-      // Escape closes and returns focus to the toggle.
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
-          setOpen(false);
-          toggle.focus();
-        }
-      });
-
-      // Tapping outside the nav closes it.
-      document.addEventListener('click', (e) => {
-        if (nav.classList.contains('is-open') && !nav.contains(e.target)) setOpen(false);
-      });
-
-      // Crossing back to desktop must not leave the menu stuck open.
-      window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
-        if (e.matches) setOpen(false);
-      });
-    })();
-
-    /* ---- Section reveal on scroll ---- */
-    (function () {
-      const sections = document.querySelectorAll('section');
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Reduced motion, or no IntersectionObserver: leave everything visible.
-      if (reduced || !('IntersectionObserver' in window)) return;
-
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);   // reveal once, then stop watching
-          }
-        });
-      }, { threshold: 0.1 });
-
-      sections.forEach(section => {
-        section.classList.add('reveal');
-        observer.observe(section);
-      });
-    })();
-  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/core.js?v=20261216" defer></script>
+  <script src="assets/js/site.js?v=20261216" defer></script>
 </body>
 
 </html>

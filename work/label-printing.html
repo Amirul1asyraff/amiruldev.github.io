@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabic label printing for a sports retailer | Amirul</title>
+  <meta name="description" content="Case study: an internal Laravel tool that lets warehouse teams in two countries print Arabic import labels from one shared product catalogue." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Arabic label printing for a sports retailer | Amirul" />
+  <meta property="og:description" content="Case study: an internal Laravel tool that lets warehouse teams in two countries print Arabic import labels from one shared product catalogue." />
+  <meta property="og:image" content="https://skycore.my/assets/profile-og.png" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/page.css?v=20261216">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="core" aria-hidden="true" data-morph="1" data-ox="0.55" data-oy="0.1" data-scale="0.55" data-alpha="0.4"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Amirul Asyraff, home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 39 H53" stroke="currentColor"/><path d="M6 54 L20 11 L34 54" stroke="currentColor"/><path d="M30 54 L44 11 L58 54" stroke="#4d8bff"/></g></svg>Amirul Asyraff</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="mailto:amirulasyraff0304@gmail.com" class="nav-cta">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-hero-inner">
+        <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+        <p class="case-kind">Client work · Retail</p>
+        <h1 class="case-title">Arabic label printing for a sports retailer</h1>
+        <p class="case-lede">An internal tool that lets warehouse teams in two countries print Arabic import labels from one shared product catalogue. I joined in the later phase and took it through client feedback and into production.</p>
+          <p class="case-note">Client work: the brand, article numbers and people are blurred.</p>
+        <dl class="facts"><div><dt>Role</dt><dd>Developer, later phase</dd></div><div><dt>Stack</dt><dd>Laravel 13, MySQL, DataTables</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Original build by another developer</dd></div></dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/labels-catalogue.webp" srcset="../assets/work/labels-catalogue-800.webp 800w, ../assets/work/labels-catalogue.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Product catalogue with Arabic descriptions and status toggles" width="1600" height="1000" decoding="async"></div>
+            <figcaption>The shared catalogue: article numbers, Arabic descriptions and an on/off switch per product.</figcaption>
+          </figure>
+      <div class="case-body">
+        <section class="block reveal">
+          <h2>The problem</h2>
+          <div class="block-body"><p>Every product shipped to one of the retailer&#x27;s Arabic-speaking markets needs a label in Arabic, right to left, with the importer and the country it ships from.</p><p>One team keeps the product descriptions, while operators in two other countries print the labels. A wrong ship-from country means a wrong label.</p></div>
+        </section>
+        <section class="block reveal">
+          <h2>How it works</h2>
+          <div class="block-body"><ul class="ticks"><li>Ship-from comes from the operator&#x27;s account<span>Operators never pick it by hand, so it cannot be wrong on the label.</span></li><li>Bulk import with a preview<span>A spreadsheet upload shows what will be created, updated or rejected before anything is saved.</span></li><li>Print in batches<span>Pick several products, set copies, and the browser prints a sheet of correctly sized labels.</span></li><li>Settings without a redeploy<span>Label size and the Arabic importer and address text are edited on screen.</span></li></ul></div>
+        </section>
+        <section class="block reveal">
+          <h2>What I did</h2>
+          <div class="block-body"><ul class="ticks"><li>Fixed a round of client feedback: e-mail verification on sign-up with a resend button, clearer password rules, number-only fields and print pop-ups that no longer cancel by accident.</li><li>Removed a hard-coded ship-from rule so the printed label always matches the admin screen.</li><li>Merged the Users and Invites screens, and let an invite carry the operator&#x27;s ship-from country.</li><li>Rewrote the project documentation and ran the releases from development to staging to production.</li></ul></div>
+        </section>
+        <div class="gallery gallery--2"><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/labels-import.webp" srcset="../assets/work/labels-import-800.webp 800w, ../assets/work/labels-import.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Bulk import step showing the template columns and upload box" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>Import, step one: the template and the update rule.</figcaption>
+          </figure><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/labels-print.webp" srcset="../assets/work/labels-print-800.webp 800w, ../assets/work/labels-print.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Print screen with label size, copies and multi-select" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>Printing: label size, copies per product and multi-select.</figcaption>
+          </figure></div>
+        <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/labels-settings.webp" srcset="../assets/work/labels-settings-800.webp 800w, ../assets/work/labels-settings.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Settings screen with label size presets and Arabic label text" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>Settings: label size presets and the Arabic text printed on every label.</figcaption>
+          </figure>
+      </div>
+      <a class="case-next" href="hr-system.html"><span>Next</span><strong>HR system</strong></a>
+    </div>
+
+    <section class="page-cta">
+      <div class="wrap">
+        <h2 class="reveal">Want something like this built?</h2>
+        <a class="btn btn-primary btn-lg reveal" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Amirul</p><a href="../index.html">Home</a></div>
+  </footer>
+
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/core.js?v=20261216" defer></script>
+  <script src="../assets/js/page.js?v=20261216" defer></script>
+</body>
+
+</html>

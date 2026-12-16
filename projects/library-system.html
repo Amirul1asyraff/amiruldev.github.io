@@ -1,64 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Library System | Amirul</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome removed: ~75KB of render-blocking CSS + webfonts, for one arrow. -->
-  <link rel="stylesheet" href="../index.css">
+  <meta name="description" content="A system for a library&#x27;s inventory, loans and members." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Library System | Amirul" />
+  <meta property="og:description" content="A system for a library&#x27;s inventory, loans and members." />
+  <meta property="og:image" content="https://skycore.my/assets/profile-og.png" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261216">
+  <link rel="stylesheet" href="../assets/css/page.css?v=20261216">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a href="../index.html" class="brand">Amirul<span>.dev</span></a>
-    </div>
-  </nav>
 
-  <header class="hero">
-    <div class="container">
-      <a href="../index.html#projects" class="back-link">
-        <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
-        </svg> Back to Projects
-      </a><br>
-      <div class="badge">
-        <span class="dot"></span> 
-        Upcoming Project
-      </div>
-      <h1>Library System</h1>
-      <p style="font-size: 1.125rem; color: var(--muted); max-width: 600px; margin-bottom: 40px;">An upcoming digital solution for managing a robust library inventory.</p>
-      
-      <div class="about-grid">
-        <div class="card">
-          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">Overview</h3>
-          <p style="color: var(--muted);">A modernized library management system that lets users search catalogs, borrow e-books tracking via APIs, and allows administrators to organize books, track late fees, and automate reminders.</p>
-          <div class="skill-pills" style="justify-content: flex-start; margin-top: 24px;">
-            <span class="pill">PHP</span>
-            <span class="pill">Tailwind</span>
-            <span class="pill">PostgreSQL</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 16px;">Status</h3>
-          <p style="color: var(--muted); margin-bottom: 24px;">This project is currently in the design phase. Stay tuned for architectural drafts and source code.</p>
-          <div class="project-links">
-            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; opacity: 0.5; pointer-events: none;">Coming Soon</a>
-          </div>
-        </div>
-      </div>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="core" aria-hidden="true" data-morph="5" data-alpha="0.35" data-scale="1.1"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Amirul Asyraff, home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 39 H53" stroke="currentColor"/><path d="M6 54 L20 11 L34 54" stroke="currentColor"/><path d="M30 54 L44 11 L58 54" stroke="#4d8bff"/></g></svg>Amirul Asyraff</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="mailto:amirulasyraff0304@gmail.com" class="nav-cta">Email me</a>
+      </nav>
     </div>
   </header>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Amirul. Built with Passion & Code.</p>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-hero-inner">
+        <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <p class="case-kind">In progress</p>
+        <h1 class="case-title">Library System</h1>
+        <p class="case-lede">A system for a library&#x27;s inventory, loans and members.</p>
+        <dl class="facts"><div><dt>Type</dt><dd>In progress</dd></div><div><dt>Stack</dt><dd>PHP, Tailwind, PostgreSQL</dd></div></dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      
+      <div class="case-body">
+        <section class="block reveal">
+          <h2>Overview</h2>
+          <div class="block-body"><p>Catalogue search, loans and returns, late fees and automatic reminders, with an admin side to organise the collection. Currently in the design phase.</p></div>
+        </section>
+        <section class="block reveal">
+          <h2>Built with</h2>
+          <div class="block-body"><ul class="tags"><li>PHP</li><li>Tailwind</li><li>PostgreSQL</li></ul></div>
+        </section>
+      </div>
+      <a class="case-next" href="student-management-api.html"><span>Next</span><strong>Student Management API</strong></a>
     </div>
+
+    <section class="page-cta">
+      <div class="wrap">
+        <h2 class="reveal">Want something like this built?</h2>
+        <a class="btn btn-primary btn-lg reveal" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Amirul</p><a href="../index.html">Home</a></div>
   </footer>
+
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/core.js?v=20261216" defer></script>
+  <script src="../assets/js/page.js?v=20261216" defer></script>
 </body>
+
 </html>
