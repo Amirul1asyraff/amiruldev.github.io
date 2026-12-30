@@ -76,7 +76,7 @@
   .work-item { grid-template-columns: 7fr 5fr; gap: 56px; }
   .work-item:nth-child(even) .shot { order: 2; }
 }
-/* no screenshot (NDA): title left, text right, closed by rules */
+/* no screenshot: title left, text right, closed by rules */
 .work-item--text { align-items: start; padding: clamp(32px, 4vw, 48px) 0; border-block: 1px solid var(--line-2); }
 .work-item .shot-frame { transition: transform .8s var(--ease); }
 .work-item:hover .shot-frame { transform: translateY(-6px); }
