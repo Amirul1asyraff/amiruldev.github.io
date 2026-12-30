@@ -183,8 +183,7 @@ main, .footer { position: relative; z-index: var(--z-content); }
 .about-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 900px) { .about-grid { grid-template-columns: 4fr 7fr; gap: 72px; align-items: start; } }
 .about-photo { margin: 0; position: relative; max-width: 300px; }
-.about-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); filter: grayscale(1) contrast(1.05); transition: filter .8s var(--ease); }
-.about-photo:hover img { filter: none; }
+.about-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; height: auto; border: 1px solid var(--line-2); border-radius: var(--radius); }
 .about-photo::after {
   content: ""; position: absolute; inset: auto -14px -14px auto; width: 64%; height: 64%;
   border: 1px solid var(--accent); border-radius: var(--radius); z-index: -1; opacity: .6;
@@ -330,5 +329,5 @@ html.motion .reveal { opacity: 0; transform: translateY(28px); }
 
 @media (prefers-reduced-motion: reduce) {
   .live-dot { animation: none; }
-  .btn, .project, .project-media img, .about-photo img { transition: none; }
+  .btn, .project, .project-media img { transition: none; }
 }
