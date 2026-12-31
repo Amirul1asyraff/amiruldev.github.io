@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raikan: every wedding guest&#x27;s photo in one album | Amirul</title>
+  <meta name="description" content="Case study: a Laravel 13 app where wedding guests scan a QR code, take a photo and see it on the big screen seconds later. No app, no account." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Raikan: every wedding guest&#x27;s photo in one album | Amirul" />
+  <meta property="og:description" content="Case study: a Laravel 13 app where wedding guests scan a QR code, take a photo and see it on the big screen seconds later. No app, no account." />
+  <meta property="og:image" content="https://skycore.my/assets/profile-og.png" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261230">
+  <link rel="stylesheet" href="../assets/css/page.css?v=20261230">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="core" aria-hidden="true" data-morph="4" data-ox="0.55" data-oy="0.1" data-scale="0.55" data-alpha="0.4"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Amirul Asyraff, home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 39 H53" stroke="currentColor"/><path d="M6 54 L20 11 L34 54" stroke="currentColor"/><path d="M30 54 L44 11 L58 54" stroke="#4d8bff"/></g></svg>Amirul Asyraff</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="mailto:amirulasyraff0304@gmail.com" class="nav-cta">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-hero-inner">
+        <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <p class="case-kind">Personal project · Laravel 13</p>
+        <h1 class="case-title">Raikan</h1>
+        <p class="case-lede">A photo album for weddings. Guests scan a QR code and take a photo, and seconds later it is on the big screen. No app to install and no account to make. The name is Malay for &quot;celebrate&quot;.</p>
+        <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Stack</dt><dd>Laravel 13, MySQL, Reverb, plain JavaScript</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Status</dt><dd>Working app, not deployed yet</dd></div></dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-landing.webp" srcset="../assets/work/raikan-landing-800.webp 800w, ../assets/work/raikan-landing.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Raikan landing page with a wall of wedding photos and a Try the demo button" width="1600" height="1000" decoding="async"></div>
+            <figcaption>The landing page. &quot;Try the demo&quot; gives each visitor a private album with sample photos, deleted after 24 hours.</figcaption>
+          </figure>
+      <div class="case-body">
+        <section class="block reveal">
+          <h2>The problem</h2>
+          <div class="block-body"><p>At a wedding, the best photos stay on the guests&#x27; phones. Collecting them afterwards means asking people one by one.</p><p>I wanted something an older guest can use in seconds, with one hand and weak mobile data, and that gives everybody in the hall a reason to join in.</p></div>
+        </section>
+        <section class="block reveal">
+          <h2>How it works</h2>
+          <div class="block-body"><ul class="ticks"><li>Scan<span>The QR code on the table opens the album in the phone&#x27;s own browser. The link is the key.</span></li><li>Take a photo<span>The phone&#x27;s own camera opens. A name and a wish are optional.</span></li><li>See it on the big screen<span>The slideshow and every open album pick up new photos live.</span></li><li>Keep everything<span>The couple downloads every photo and wish as one ZIP file, and can remove what does not belong.</span></li></ul></div>
+        </section>
+        <div class="phones reveal"><figure class="phone">
+            <div class="phone-frame"><img src="../assets/work/raikan-m-guest.webp" alt="Guest page on a phone with the couple&#x27;s cover photo and a Take a photo button" width="600" height="1298" decoding="async" loading="lazy"></div>
+            <figcaption>The guest page</figcaption>
+          </figure><figure class="phone">
+            <div class="phone-frame"><img src="../assets/work/raikan-m-mission.webp" alt="Guest page on a phone with a photo mission and its countdown" width="600" height="1298" decoding="async" loading="lazy"></div>
+            <figcaption>A photo mission</figcaption>
+          </figure><figure class="phone">
+            <div class="phone-frame"><img src="../assets/work/raikan-m-frame.webp" alt="Photo in a blue frame with the couple&#x27;s names, ready to save or share" width="600" height="1298" decoding="async" loading="lazy"></div>
+            <figcaption>A framed photo to share</figcaption>
+          </figure></div>
+        <section class="block reveal">
+          <h2>The big screen</h2>
+          <div class="block-body"><p>The TV shows photos and wishes, with a QR code in the corner for anyone who wants to join. To wake up the room, the couple starts a photo mission: one task, 3, 5 or 10 minutes, and a clock everybody can see.</p></div>
+        </section>
+        <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-tv.webp" srcset="../assets/work/raikan-tv-800.webp 800w, ../assets/work/raikan-tv.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Slideshow with a wedding photo, a wish in Malay and a QR code" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>The slideshow: a photo, a wish and the code to join in.</figcaption>
+          </figure>
+        <div class="gallery gallery--2"><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-mission.webp" srcset="../assets/work/raikan-mission-800.webp 800w, ../assets/work/raikan-mission.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Big screen with the task Show us your table, a countdown and the photos so far" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>A mission in progress, with the photos coming in.</figcaption>
+          </figure><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-result.webp" srcset="../assets/work/raikan-result-800.webp 800w, ../assets/work/raikan-result.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Big screen with the five photos of the finished mission" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>When it ends, the photos fill the screen.</figcaption>
+          </figure></div>
+        <section class="block reveal">
+          <h2>The couple&#x27;s side</h2>
+          <div class="block-body"><p>One page to see, choose, download and remove photos. The couple also gets a recap video: pick the photos, words, colour and music, and the server makes the film. Once uploads close, guests can read the story of the day.</p></div>
+        </section>
+        <figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-host.webp" srcset="../assets/work/raikan-host-800.webp 800w, ../assets/work/raikan-host.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="The couple&#x27;s page with counts, Download all, and buttons for slideshow, mission, frame, video and thank-you note" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>The couple&#x27;s page. Names and wishes are made up.</figcaption>
+          </figure>
+        <div class="gallery gallery--2"><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-video.webp" srcset="../assets/work/raikan-video-800.webp 800w, ../assets/work/raikan-video.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Recap video form with photos, opening words, colour and music" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>The recap video: 12 photos make a film of about 39 seconds.</figcaption>
+          </figure><figure class="shot reveal">
+            <div class="shot-frame"><div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../assets/work/raikan-story.webp" srcset="../assets/work/raikan-story-800.webp 800w, ../assets/work/raikan-story.webp 1600w" sizes="(min-width: 1240px) 1140px, 100vw" alt="Story of the day with totals and the most loved photos" width="1600" height="1000" decoding="async" loading="lazy"></div>
+            <figcaption>The story of the day: totals, then the most loved photos.</figcaption>
+          </figure></div>
+        <section class="block reveal">
+          <h2>Technical decisions</h2>
+          <div class="block-body"><ul class="ticks"><li>Uploads that survive a bad connection<span>A lost upload is tried again after 2, 5, 15 and 30 seconds, and the guest always sees where each photo stands. The same photo sent twice shows once.</span></li><li>Live, with a way back<span>New photos arrive over WebSockets with Laravel Reverb. Changes are numbered in each album, so a page that lost its connection asks only for what it missed.</span></li><li>Links instead of accounts<span>Guests and couples have separate secret links. Only a hash is used to look an album up, and a guest link can never remove another guest&#x27;s photo.</span></li><li>Private by default<span>Location and other hidden data are stripped from every photo shown in the album.</span></li><li>Work on the phone where it makes sense<span>Photo frames are drawn on the guest&#x27;s own phone, so nothing is sent to the server.</span></li><li>Films made in the background<span>A queue worker builds the recap video with ffmpeg, so a long job never holds up a page.</span></li><li>Only what an event needs<span>Eight features can be switched on for each event. The server refuses the ones that are off, and the buttons are not there either.</span></li></ul></div>
+        </section>
+        <section class="block reveal">
+          <h2>How it was tested</h2>
+          <div class="block-body"><p>419 server tests and 90 JavaScript tests, plus walks through the app in a real browser, from phone width to a 1920-pixel big screen, with the keyboard and without a connection.</p><p>Honest caveat: it has not been tested on many real phones, on a real TV or with a hall full of guests yet. That comes with the deployment.</p></div>
+        </section>
+        <section class="block reveal">
+          <h2>What&#x27;s next</h2>
+          <div class="block-body"><ul class="ticks"><li>Deploy it to my home lab with Docker and a Cloudflare Tunnel, and open the demo to everybody.</li><li>Test voice wishes, sharing and the recap video on real iPhones and Android phones.</li><li>A Malay version. All interface text already sits in language files.</li></ul></div>
+        </section>
+        <section class="block reveal">
+          <h2>Photo credits</h2>
+          <div class="block-body"><p>The sample photos in the screenshots, resized and cropped: <a href="https://www.flickr.com/photos/15923063@N00/3191752970" target="_blank" rel="noreferrer">Christmas Placesettings on Dinner Table</a> by CarbonNYC [in SF!], <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/46563758@N04/16635461051" target="_blank" rel="noreferrer">Real flowers that look like plastic flowers or vice versa</a> by Henry Söderlund, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/12836528@N00/15773753809" target="_blank" rel="noreferrer">Thanksgiving table</a> by kevin dooley, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/10710442@N08/4541530984" target="_blank" rel="noreferrer">Gift Table</a> by Steve Snodgrass, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/12803689@N02/4938818695" target="_blank" rel="noreferrer">Lavender and Ivory Wedding Cupcakes</a> by clevercupcakes, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/13447091@N00/175227492" target="_blank" rel="noreferrer">Bride</a> by makelessnoise, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/156700692@N02/55552012170" target="_blank" rel="noreferrer">Celebration - Malay wedding</a> by GeorgeTan#1, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a>; <a href="https://www.flickr.com/photos/11121785@N00/164578909" target="_blank" rel="noreferrer">Centerpieces</a> by Tracy Hunter, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=14027092" target="_blank" rel="noreferrer">Malaysian wedding seats</a> by Giselleai, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/30223382@N06/4041503799" target="_blank" rel="noreferrer">Cakes later on...</a> by Debs (ò‿ó)♪, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/23146606@N05/9639081710" target="_blank" rel="noreferrer">Wedding guest taking photograph</a> by amywardlaw, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/71014492@N08/6899857513" target="_blank" rel="noreferrer">Malay Wedding</a> by ShnapThat!, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>.</p></div>
+        </section>
+      </div>
+      <a class="case-next" href="student-management-api.html"><span>Next</span><strong>Student Management API</strong></a>
+    </div>
+
+    <section class="page-cta">
+      <div class="wrap">
+        <h2 class="reveal">Want something like this built?</h2>
+        <a class="btn btn-primary btn-lg reveal" href="mailto:amirulasyraff0304@gmail.com"><span>Email me</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Amirul</p><a href="../index.html">Home</a></div>
+  </footer>
+
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/core.js?v=20261216" defer></script>
+  <script src="../assets/js/page.js?v=20261216" defer></script>
+</body>
+
+</html>
